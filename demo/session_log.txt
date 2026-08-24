@@ -1,0 +1,55 @@
+=== Discovery ===
+Tools (4): ['search_tickets', 'get_ticket', 'add_ticket_note', 'close_ticket']
+Resource templates: ['ticket://{ticket_id}']
+Static resources: ['policy://sla']
+Prompts: ['triage_ticket']
+
+=== Invoke: tool (search_tickets) ===
+[{'id': 'TICKET-1001', 'subject': 'Login page returns 500 error for SSO users', 'status': 'open', 'priority': 'high', 'requester': 'jane.doe@example.com', 'created_at': '2026-08-20', 'notes': [{'author': 'support-bot', 'text': 'Auto-triaged: authentication category.', 'internal': True}]}]
+
+=== Invoke: resource (policy://sla) ===
+# Support SLA Policy
+
+- **High priority**: first response within 2 business hours, resolution target 1 business day.
+- **Medium priority**: first response within 8 business hours, resolution target 3 business days.
+- **Low priority**: first response within 2 business days, resolution target best-effort.
+
+Tickets breaching their first-response SLA are automatically escalated to the on-call lead.
+Closing a ticket requires a resolution note and is logged for audit purposes.
+
+
+=== Invoke: resource template (ticket://TICKET-1001) ===
+{
+  "id": "TICKET-1001",
+  "subject": "Login page returns 500 error for SSO users",
+  "status": "open",
+  "priority": "high",
+  "requester": "jane.doe@example.com",
+  "created_at": "2026-08-20",
+  "notes": [
+    {
+      "author": "support-bot",
+      "text": "Auto-triaged: authentication category.",
+      "internal": true
+    }
+  ]
+}
+
+=== Invoke: prompt (triage_ticket) ===
+  [user] Read the ticket at resource ticket://TICKET-1004 and the SLA policy at resource policy://sla. Then: (1) confirm or revise its priority, (2) suggest which team should own it (Auth, Billing, Platform, or Product), and (3) draft a concise first response to the requester that references the applicable SLA.
+
+=== Error handling demo 1: invalid tool input (unknown ticket id) ===
+  Clean client-facing error (ToolError): No ticket found with id 'TICKET-DOES-NOT-EXIST'.
+
+=== Error handling demo 2: simulated unreachable backing data source ===
+  Masked internal error surfaced to client: Error calling tool 'close_ticket'
+  (mask_error_details=True hid the real Postgres timeout detail)
+
+=== High-impact action with client-side elicitation: close_ticket ===
+
+[ELICITATION] Server is asking: Close TICKET-1004 (Billing charged twice for August invoice) with resolution: "Refunded duplicate August charge."? This cannot be undone from this tool.
+[ELICITATION] (auto-confirm mode) -> accepting
+{'id': 'TICKET-1004', 'subject': 'Billing charged twice for August invoice', 'status': 'resolved', 'priority': 'high', 'requester': 'raj.patel@example.com', 'created_at': '2026-08-22', 'notes': [{'author': 'mcp-client', 'text': 'Closed: Refunded duplicate August charge.', 'internal': False}]}
+
+=== Least-privilege demo: read-only token attempts a write tool ===
+  Correctly rejected: ToolError: This action requires the 'write:tickets' scope, which your token does not have.

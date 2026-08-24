@@ -1,0 +1,71 @@
+[
+  {
+    "id": "TICKET-1001",
+    "subject": "Login page returns 500 error for SSO users",
+    "status": "open",
+    "priority": "high",
+    "requester": "jane.doe@example.com",
+    "created_at": "2026-08-20",
+    "notes": [
+      {
+        "author": "support-bot",
+        "text": "Auto-triaged: authentication category.",
+        "internal": true
+      }
+    ]
+  },
+  {
+    "id": "TICKET-1002",
+    "subject": "Export to CSV missing the last column",
+    "status": "open",
+    "priority": "medium",
+    "requester": "marco.silva@example.com",
+    "created_at": "2026-08-21",
+    "notes": []
+  },
+  {
+    "id": "TICKET-1003",
+    "subject": "Feature request: dark mode for dashboard",
+    "status": "open",
+    "priority": "low",
+    "requester": "amy.chen@example.com",
+    "created_at": "2026-08-18",
+    "notes": [
+      {
+        "author": "pm-team",
+        "text": "Added to Q4 backlog for review.",
+        "internal": true
+      }
+    ]
+  },
+  {
+    "id": "TICKET-1004",
+    "subject": "Billing charged twice for August invoice",
+    "status": "resolved",
+    "priority": "high",
+    "requester": "raj.patel@example.com",
+    "created_at": "2026-08-22",
+    "notes": [
+      {
+        "author": "mcp-client",
+        "text": "Closed: Refunded duplicate August charge.",
+        "internal": false
+      }
+    ]
+  },
+  {
+    "id": "TICKET-1005",
+    "subject": "Password reset email never arrives",
+    "status": "resolved",
+    "priority": "medium",
+    "requester": "lucia.moreno@example.com",
+    "created_at": "2026-08-10",
+    "notes": [
+      {
+        "author": "support-agent-2",
+        "text": "Resolved: email was going to spam folder.",
+        "internal": false
+      }
+    ]
+  }
+]
